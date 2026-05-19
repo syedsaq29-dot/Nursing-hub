@@ -1,0 +1,1941 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>RGUHS Nursing Question Hub</title>
+    <style>
+        :root {
+            --primary: #0d47a1; --danger: #ef5350; --success: #2e7d32; --bg: #f8fafc;
+            --bsc-gradient: linear-gradient(135deg, #1e88e5, #1565c0);
+            --pbbsc-gradient: linear-gradient(135deg, #ff8f00, #ff6f00);
+            --msc-gradient: linear-gradient(135deg, #8e24aa, #6a1b9a);
+        }
+        
+        body { 
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif; 
+            margin: 0; 
+            padding: 0;
+            background-color: #e2e8f0; 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            user-select: text; 
+            -webkit-user-select: text;
+            touch-action: pan-y;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container.screen-protected {
+            filter: none !important;
+        }
+        
+        .app-shell { 
+            width: 100%; 
+            max-width: 480px; 
+            height: 100vh; 
+            min-height: 100vh; 
+            background: var(--bg); 
+            border: none; 
+            border-radius: 0px; 
+            overflow: hidden; 
+            position: relative; 
+            display: flex; 
+            flex-direction: column; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+        
+        .app-shell.admin-wide { max-width: 100%; border-radius: 0; height: 100vh; }
+        
+        header { 
+            background: var(--primary); 
+            color: white; 
+            padding: 25px 15px 15px; 
+            position: relative; 
+            flex-shrink: 0; 
+        }
+
+        .header-main-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 10px;
+        }
+
+        .header-title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+            text-align: center;
+        }
+        
+        #backBtn { 
+            background: rgba(255,255,255,0.25); 
+            border: none; 
+            color: white; 
+            width: 32px; 
+            height: 32px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            display: none; 
+            font-size: 22px; 
+            align-items: center; 
+            justify-content: center;
+            touch-action: manipulation;
+            font-weight: bold;
+            line-height: 1;
+            padding-bottom: 3px;
+            flex-shrink: 0;
+        }
+        #backBtn:active { background: rgba(255,255,255,0.4); }
+
+        .hamburger-menu-trigger {
+            font-size: 22px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            user-select: none;
+            transition: transform 0.1s ease;
+            width: 20px;
+            height: 32px;
+            flex-shrink: 0;
+            line-height: 32px;
+            text-align: right;
+        }
+        .hamburger-menu-trigger:active { transform: scale(0.9); }
+        .hamburger-menu-trigger.logged-in { color: #64b5f6; }
+
+        .header-left-spacer { width: 32px; display: flex; flex-shrink: 0; }
+        .header-right-spacer { width: 20px; display: flex; flex-shrink: 0; }
+        
+        #headerTitle { 
+            display: inline-block; 
+            font-family: 'Georgia', 'Times New Roman', serif; 
+            font-style: italic;
+            font-weight: 900; 
+            font-size: 17px; 
+            letter-spacing: 0.5px; 
+            text-transform: uppercase; 
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45); 
+            text-align: center;
+        }
+        
+        .header-nav-title {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            font-style: normal !important;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3) !important;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .home-clickable { cursor: pointer; }
+        .admin-indicator { display: block; font-size: 10px; color: #64b5f6; font-weight: 800; letter-spacing: 0.5px; margin-top: 4px; font-family: 'Segoe UI', sans-serif; text-align: center; }
+        
+        .search-input-field-wrapper {
+            margin-top: 12px;
+            position: relative;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .search-bar-input-node {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 32px 8px 12px;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 13px;
+            font-family: inherit;
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        .search-bar-input-node::placeholder {
+            color: rgba(255, 255, 255, 0.65);
+        }
+        .search-bar-input-node:focus {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.5);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .search-clear-inline-trigger {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 14px;
+            cursor: pointer;
+            user-select: none;
+            font-weight: bold;
+            display: none;
+        }
+        .search-clear-inline-trigger:hover {
+            color: white;
+        }
+        .query-highlight-match {
+            background: #fef08a !important;
+            color: #0f172a !important;
+            padding: 0 2px;
+            border-radius: 2px;
+        }
+
+        .profile-dropdown-drawer {
+            display: none;
+            position: absolute;
+            top: 72px; 
+            right: 0;
+            width: 50%; 
+            background: white;
+            border-left: 2px solid #cbd5e1;
+            border-bottom: 2px solid #cbd5e1;
+            padding: 10px;
+            box-shadow: -4px 6px 15px rgba(0,0,0,0.1);
+            color: #1e293b;
+            z-index: 500;
+            box-sizing: border-box;
+            animation: slideDown 0.2s ease-out;
+        }
+        @keyframes slideDown { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .student-flex-row { display: flex; gap: 6px; width: 100%; box-sizing: border-box; }
+        .student-profile-badge {
+            background: #f0f4ff;
+            border: 1px solid #c2d6ff;
+            border-radius: 10px;
+            padding: 10px;
+            font-size: 11px;
+            color: #1e3a8a;
+            text-align: left;
+        }
+
+        .container { padding: 16px; overflow-y: auto; flex-grow: 1; display: flex; flex-direction: column; box-sizing: border-box; transition: none; }
+        .main-content { flex-grow: 1; }
+        
+        .admin-grid-layout { display: flex; flex-direction: column; gap: 15px; width: 100%; height: 100%; box-sizing: border-box; }
+        @media(min-width: 768px) {
+            .admin-grid-layout { display: grid; grid-template-columns: 45% 55%; height: 85vh; overflow: hidden; }
+            .admin-left-pane { overflow-y: auto; padding-right: 15px; height: 100%; }
+            .admin-right-pane { display: flex; flex-direction: column; gap: 15px; height: 100%; overflow: hidden; }
+        }
+
+        .section-header-row { display: flex; justify-content: space-between; align-items: center; margin: 8px 2px; }
+        .section-title { font-size: 11px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 8px 0; text-align: center; display: flex; align-items: center; justify-content: center; gap: 4px; }
+        
+        .btn-clear-all { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; font-size: 10px; font-weight: 800; padding: 4px 10px; border-radius: 4px; cursor: pointer; text-transform: uppercase; }
+        .btn-clear-all:hover { background: #fecaca; }
+        
+        .header-trash-btn { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; font-size: 12px; padding: 4px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; }
+        .header-trash-btn:hover { background: #fecaca; }
+        .header-trash-btn svg { width: 14px; height: 14px; fill: currentColor; }
+
+        .course-card { border-radius: 16px; padding: 20px; margin-bottom: 16px; display: flex; align-items: center; color: white; cursor: pointer; font-weight: bold; box-shadow: 0 6px 14px rgba(0,0,0,0.12); font-size: 16px; gap: 14px; }
+        .bsc-logo { background: var(--bsc-gradient); }
+        .pbbsc-logo { background: var(--pbbsc-gradient); }
+        .msc-logo { background: var(--msc-gradient); }
+        
+        .card-logo-badge {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.2), 0 3px 6px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .list-item { 
+            background: white; 
+            border: 1px solid #e2e8f0; 
+            padding: 14px; 
+            border-radius: 12px; 
+            margin-bottom: 10px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            cursor: pointer; 
+            font-weight: 600; 
+            color: #1e293b; 
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .list-item:active { background: #f1f5f9; }
+        
+        .color-pop-text {
+            color: #0d47a1 !important;
+            font-weight: 700 !important;
+        }
+        
+        .chevron-icon { width: 16px; height: 16px; fill: #94a3b8; }
+        
+        .news-section-box { 
+            background: #ffffff; 
+            border: none;
+            box-shadow: 0 0 0 2px rgba(100, 116, 139, 1), 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-radius: 14px; 
+            padding: 14px; 
+            margin: 8px 0; 
+            text-align: center; 
+            box-sizing: border-box;
+        }
+        .news-item-row { border-left: 3px solid var(--primary); padding: 4px 8px; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: #334155; line-height: 1.3; background: #f8fafc; border-radius: 0 6px 6px 0; text-align: left; }
+        .news-item-row.color-danger { border-left-color: var(--danger); color: #991b1b; background: #fef2f2; }
+        .news-item-row.color-success { border-left-color: var(--success); color: #166534; background: #f0fdf4; }
+        .news-timestamp { font-size: 9px; color: #94a3b8; font-weight: bold; margin-top: 2px; display: block; }
+
+        .file-row { display: flex; flex-direction: column; background: white; border: 1px solid #e2e8f0; padding: 14px; border-radius: 12px; margin-bottom: 10px; }
+        .file-row.locked-style { background: #fffbeb; border-color: #fef3c7; }
+        .file-row-top { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #1e293b; font-size: 13px; }
+        .admin-link-display { font-size: 10px; color: #0284c7; background: #f0f9ff; padding: 4px 8px; border-radius: 4px; margin-top: 6px; word-break: break-all; font-family: monospace; border: 1px dashed #bae6fd; user-select: text; }
+        
+        .admin-box { background: #fff; padding: 14px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 14px; color: #1e293b; }
+        .admin-label { font-size: 11px; font-weight: bold; color: #64748b; text-transform: uppercase; display: block; margin-bottom: 4px; }
+        .admin-input { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 13px; background: white; color: #1e293b; font-family: inherit; }
+        .admin-btn { border: none; width: 100%; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 4px; font-family: inherit; font-size: 13px; }
+        
+        .btn-view { border: none; background: var(--success); color: white; text-decoration: none; font-size: 11px; padding: 6px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; display: inline-block; }
+        .btn-view.locked-btn { background: #ea580c; color: white; }
+        .trash-btn { background: #fee2e2; color: var(--danger); border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+        
+        .modal-overlay { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.75); z-index: 1000; justify-content: center; align-items: center; padding: 16px; box-sizing: border-box; }
+        .modal-overlay-content { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; }
+        .modal-card { background: white; border-radius: 16px; padding: 20px; width: 100%; max-width: 340px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); text-align: center; color: #1e293b; animation: scaleUp 0.25s ease-out; position: relative; box-sizing: border-box; }
+        @keyframes scaleUp { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-close { position: absolute; top: 14px; right: 14px; background: none; border: none; font-size: 18px; color: #94a3b8; cursor: pointer; font-weight: bold; }
+        .pay-amount-badge { font-size: 28px; font-weight: 800; color: #1e293b; margin: 10px 0; }
+        .upi-app-btn { background: #2e7d32; color: white; border: none; width: 100%; padding: 12px; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer; margin: 10px 0; display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; text-align: center; }
+        
+        .verification-zone { background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 10px; padding: 12px; margin-top: 10px; text-align: left; }
+        .db-explorer-box { background-color: #ffffff !important; color: #1e293b !important; border: 2px solid #cbd5e1; padding: 12px; border-radius: 10px; overflow-y: auto; text-align: left; line-height: 1.5; box-sizing: border-box; flex-grow: 1; user-select: text !important; }
+        .db-inline-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #f1f5f9; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; margin-top: 4px; margin-bottom: 8px; }
+        .db-trash-mini { background: #fee2e2; color: var(--danger); border: 1px solid #ef5350; font-size: 11px; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-weight: bold; flex-shrink: 0; }
+        
+        .history-card { background: #fdfdfd; border: 1px solid #cbd5e1; padding: 12px; border-radius: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+        .member-counter-badge { background: #e0f2fe; color: #0369a1; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 6px; border: 1px solid #bae6fd; }
+
+        .help-center-bar-drawer { 
+            background: #ffffff; 
+            border: 1px solid #cbd5e1; 
+            border-radius: 10px; 
+            padding: 10px; 
+            text-align: center; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px; 
+            font-weight: bold; 
+            font-size: 12px;
+            color: var(--primary); 
+            margin-top: 10px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05); 
+        }
+        
+        .svg-inline-icon { width: 16px; height: 16px; fill: currentColor; display: inline-block; vertical-align: middle; }
+        .svg-info-icon { width: 16px; height: 16px; fill: currentColor; display: inline-block; vertical-align: middle; }
+
+        .admin-gate-overlay { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15,23,42,0.85); z-index: 2000; justify-content: center; align-items: center; padding: 16px; box-sizing: border-box; backdrop-filter: blur(4px); }
+        .admin-gate-card { background: white; border-radius: 16px; padding: 24px; width: 100%; max-width: 320px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5); text-align: center; box-sizing: border-box; }
+        .forgot-pwd-txt { display: inline-block; margin-top: 12px; font-size: 12px; color: #ef5350; cursor: pointer; font-weight: bold; text-decoration: underline; }
+
+        .pdf-viewer-overlay-sheet {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #ffffff;
+            z-index: 4000;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+        .pdf-viewer-header-navbar {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+        .pdf-viewer-close-trigger {
+            background: rgba(255,255,255,0.2);
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        .pdf-viewer-iframe-sandbox {
+            width: 100%;
+            flex-grow: 1;
+            border: none;
+            background: #e2e8f0;
+        }
+
+        .days-counter-indicator {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .modal-folder-status-pill {
+            display: inline-block;
+            font-size: 10px;
+            text-transform: uppercase;
+            font-weight: 800;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+        .status-pill-locked { background: #fee2e2; color: #991b1b; }
+        .status-pill-active { background: #e0f2fe; color: #0369a1; }
+
+        .admin-tab-row {
+            display: flex;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #cbd5e1;
+        }
+        .admin-tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 8px;
+            font-size: 11px;
+            font-weight: bold;
+            color: #64748b;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.15s ease;
+        }
+        .admin-tab-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+        }
+
+        @media print { body { display: none !important; } }
+    </style>
+</head>
+<body>
+<div id="mainShell" class="app-shell">
+    <header id="appHeader">
+        <div class="header-main-row">
+            <button id="backBtn" onclick="goBack(event)">&#x2039;</button>
+            <div id="leftSpacer" class="header-left-spacer"></div>
+            
+            <div class="header-title-container">
+                <span id="headerTitle" class="home-clickable" onclick="handleAdminTrigger(event)">RGUHS NURSING HUB</span>
+            </div>
+
+            <div id="hamburgerMenuTrigger" class="hamburger-menu-trigger" onclick="toggleStudentProfileDrawer(event)">☰</div>
+            <div id="rightSpacer" class="header-right-spacer" style="display: none;"></div>
+        </div>
+        <div id="adminBadge" class="admin-indicator" style="display: none;">[ ADMIN MODE ACTIVE ]</div>
+        
+        <div class="search-input-field-wrapper" id="globalSearchContainer" style="display: none;">
+            <input type="text" id="globalAppSearchNode" class="search-bar-input-node" placeholder="Search files, years, subjects..." oninput="handleGlobalLiveQueryFiltering()">
+            <span id="clearSearchActionNode" class="search-clear-inline-trigger" onclick="resetActiveSearchQuery()">✕</span>
+        </div>
+    </header>
+
+    <div id="studentProfileDrawer" class="profile-dropdown-drawer"></div>
+    <div id="app-content" class="container"></div>
+
+    <div id="pdfViewerOverlaySheet" class="pdf-viewer-overlay-sheet">
+        <div class="pdf-viewer-header-navbar">
+            <span id="pdfViewerDocTitle" style="font-size:13px; font-weight:bold; max-width:70%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Document Workspace Sandbox</span>
+            <button class="pdf-viewer-close-trigger" onclick="closeSecureDocumentViewerSandbox()">Close View</button>
+        </div>
+        <div id="pdfViewerIframeContainer" style="width:100%; flex-grow:1; display:flex; flex-direction:column;"></div>
+    </div>
+
+    <div id="studentRegisterModal" class="modal-overlay">
+        <div class="modal-overlay-content">
+            <div class="modal-card" id="studentMainFormPanel">
+                <button class="modal-close" onclick="closeStudentRegisterModal()">✕</button>
+                <div style="font-size: 15px; font-weight: bold; color: var(--primary); margin-top: 5px;">[ STUDENT PORTAL ]</div>
+                <h3 style="margin: 6px 0 14px 0; font-size: 14px; color: #1e293b;">Sign In / Create Profile</h3>
+                
+                <div class="verification-zone" style="background: white; border: none; padding: 0;">
+                    <label style="font-size: 11px; font-weight: bold; color: #475569; display: block; text-align: left; margin-bottom: 4px;">LOGIN USER ID</label>
+                    <input type="text" id="popupLoginUserKey" class="admin-input" placeholder="Mobile / Email ID" style="margin-bottom: 8px;">
+                    <div class="student-flex-row" style="margin-bottom: 14px;">
+                        <input type="password" id="popupLoginPass" class="admin-input" placeholder="Password" style="margin-bottom: 0;">
+                        <button class="admin-btn" style="background: var(--primary); color: white; margin-bottom: 0; width: auto; white-space: nowrap; padding: 0 14px;" onclick="handlePopupStudentLogin()">Log In</button>
+                    </div>
+                    <div style="text-align: right; margin-top: -10px; margin-bottom: 14px;">
+                        <span class="forgot-pwd-txt" style="margin-top: 0;" onclick="toggleStudentRecoveryView(true)">Forgot Password?</span>
+                    </div>
+                    
+                    <div style="font-size: 10px; color: #94a3b8; margin: 14px 0; text-align: center; font-weight: bold; border-top: 1px solid #e2e8f0; padding-top: 10px;">— OR NEW REGISTRATION —</div>
+                    
+                    <label style="font-size: 11px; font-weight: bold; color: #475569; display: block; text-align: left; margin-bottom: 4px;">Student Full Name</label>
+                    <input type="text" id="popupRegName" class="admin-input" placeholder="e.g. Student Name" style="margin-bottom: 10px;">
+                    
+                    <label style="font-size: 11px; font-weight: bold; color: #475569; display: block; text-align: left; margin-bottom: 4px;">Mobile Number or Email ID</label>
+                    <input type="text" id="popupRegContact" class="admin-input" placeholder="Mobile / Email ID" style="margin-bottom: 10px;">
+
+                    <label style="font-size: 11px; font-weight: bold; color: #475569; display: block; text-align: left; margin-bottom: 4px;">Set Account Password</label>
+                    <input type="password" id="popupRegPass" class="admin-input" placeholder="Create Access Code" style="margin-bottom: 14px;">
+                    
+                    <button class="admin-btn" style="background: var(--success); color: white; margin-bottom: 0;" onclick="triggerPopupRegistrationOtpFlow()">
+                        Register & Log In
+                    </button>
+                </div>
+            </div>
+
+            <div class="modal-card" id="studentRecoveryPanel" style="display: none;">
+                <button class="modal-close" onclick="closeStudentRegisterModal()">✕</button>
+                <div style="font-size: 15px; font-weight: bold; color: var(--danger); margin-top: 5px;">[ RECOVERY ]</div>
+                <h3 style="margin: 6px 0 14px 0; font-size: 13px; color: #1e293b;">Reset Student Pin</h3>
+                
+                <div class="verification-zone" style="background: white; border: none; padding: 0;">
+                    <label style="font-size: 11px; font-weight: bold; color: #475569; display: block; text-align: left; margin-bottom: 4px;">Registered Mobile / Email</label>
+                    <input type="text" id="recoverStudentUserKey" class="admin-input" placeholder="Mobile or Email" style="margin-bottom: 10px;">
+
+                    <label style="font-size: 11px; font-weight: bold; color: #475569; display: block; text-align: left; margin-bottom: 4px;">Verify Name Match</label>
+                    <input type="text" id="recoverStudentName" class="admin-input" placeholder="Full Name Exactly" style="margin-bottom: 14px;">
+
+                    <label style="font-size: 11px; font-weight: bold; color: #475569; display: block; text-align: left; margin-bottom: 4px;">New Password Pin</label>
+                    <input type="password" id="recoverNewPass" class="admin-input" placeholder="New Security Code" style="margin-bottom: 18px;">
+
+                    <div style="flex-direction: row; display: flex; gap: 10px;">
+                        <button class="admin-btn" style="background: #e2e8f0; color: #475569; margin: 0;" onclick="toggleStudentRecoveryView(false)">Back</button>
+                        <button class="admin-btn" style="background: var(--danger); color: white; margin: 0;" onclick="processStudentPasswordReset()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminGateModal" class="admin-gate-overlay">
+        <div class="admin-gate-card" id="gateLoginPanel">
+            <div style="font-size: 12px; font-weight: 800; color: var(--primary); letter-spacing: 0.5px; margin-bottom: 5px;">SECURITY ACCESS</div>
+            <h3 style="margin: 0 0 14px 0; font-size: 16px; color: #1e293b;">Enter Admin Password</h3>
+            <input type="password" id="adminGateInput" class="admin-input" placeholder="Key" style="text-align: center; font-size: 18px; padding: 12px; margin-bottom: 14px;">
+            
+            <div style="flex-direction: row; display: flex; gap: 10px;">
+                <button class="admin-btn" style="background: #e2e8f0; color: #475569; margin: 0;" onclick="closeAdminGate()">Cancel</button>
+                <button class="admin-btn" style="background: var(--primary); color: white; margin: 0;" onclick="submitAdminGatePass()">Verify</button>
+            </div>
+            <div class="forgot-pwd-txt" onclick="toggleRecoveryPanel(true)">Forgot Password?</div>
+        </div>
+
+        <div class="admin-gate-card" id="gateRecoveryPanel" style="display: none;">
+            <div style="font-size: 12px; font-weight: 800; color: var(--danger); letter-spacing: 0.5px; margin-bottom: 5px;">RECOVERY</div>
+            <h3 style="margin: 0 0 10px 0; font-size: 14px; color: #1e293b;">Verify Credentials</h3>
+            
+            <label style="font-size: 11px; font-weight: bold; color: #475569; display:block; text-align:left; margin-bottom:4px;">Registered Email</label>
+            <input type="email" id="recoveryEmailInput" class="admin-input" placeholder="admin@mail.com" style="margin-bottom:10px;">
+            
+            <div style="font-size: 11px; font-weight: bold; color: #94a3b8; margin-bottom:10px;">— OR —</div>
+
+            <label style="font-size: 11px; font-weight: bold; color: #475569; display:block; text-align:left; margin-bottom:4px;">Registered Mobile</label>
+            <input type="number" id="recoveryMobileInput" class="admin-input" placeholder="9999999999" style="margin-bottom:18px; text-align:center;">
+
+            <div style="flex-direction: row; display: flex; gap: 10px;">
+                <button class="admin-btn" style="background: #e2e8f0; color: #475569; margin: 0;" onclick="toggleRecoveryPanel(false)">Back</button>
+                <button class="admin-btn" style="background: var(--success); color: white; margin: 0;" onclick="processCredentialVerification()">Verify</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="otpValidationModal" class="modal-overlay" style="z-index: 3000;">
+        <div class="modal-card">
+            <div style="font-size: 15px; font-weight: bold; color: var(--danger);" id="otpModalHeader">[ VERIFICATION ]</div>
+            <h3 style="margin: 6px 0 4px 0; font-size: 14px;" id="otpModalTitle">Enter OTP</h3>
+            <p id="otpHintMessage" style="font-size: 11px; color: #991b1b; background: #fef2f2; padding: 6px; border-radius: 8px; font-weight: 600; margin: 8px 0; border: 1px solid #fca5a5; max-height: 80px; overflow-y: auto;"></p>
+            
+            <div class="verification-zone" style="background: white; border: none; padding: 6px 0 0 0;">
+                <input type="number" id="studentOtpInput" class="admin-input" placeholder="0000" oninput="if(this.value.length > 4) this.value = this.value.slice(0,4);" style="text-align: center; font-size: 20px; font-weight: bold; letter-spacing: 6px; padding: 10px; border: 2px solid var(--primary);">
+                
+                <div style="flex-direction: row; display: flex; gap: 10px; margin-top: 10px;">
+                    <button class="admin-btn" style="background: #e2e8f0; color: #475569; margin:0;" onclick="cancelOtpVerification()">Cancel</button>
+                    <button class="admin-btn" style="background: var(--success); color: white; margin:0;" onclick="submitOtpVerificationCode()">Verify</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal-overlay">
+        <div class="modal-card">
+            <button class="modal-close" onclick="closePaywall()">✕</button>
+            <div style="font-size: 16px; font-weight: bold; color: var(--danger); margin-top: 5px;">[ SECURE PAY ]</div>
+            <h3 style="margin: 6px 0 2px 0; font-size: 13px;" id="modalFolderTitle">Unlock Year</h3>
+            <div id="modalFolderStatusWrapper" style="margin-bottom: 8px;"></div>
+            
+            <div class="pay-amount-badge" id="modalDocPrice">₹9.00</div>
+
+            <a href="#" id="upiPayBtn" class="upi-app-btn" target="_blank">STEP 1: OPEN UPI APP</a>
+            
+            <div class="verification-zone">
+                <div style="font-size: 10px; font-weight: bold; color: #1e293b; text-transform: uppercase; margin-bottom: 8px; text-align: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px;">
+                    STEP 2: VALIDATE
+                </div>
+                
+                <label style="font-size: 11px; font-weight: bold; color: #475569;">Name / Roll No.</label>
+                <input type="text" id="studentNameInput" class="admin-input" placeholder="Full Name" style="margin-top: 4px; margin-bottom: 10px;">
+
+                <label style="font-size: 11px; font-weight: bold; color: #475569;">Last 4 Digits of UTR</label>
+                <input type="number" id="studentUtrInput" class="admin-input" placeholder="e.g. 5678" oninput="if(this.value.length > 4) this.value = this.value.slice(0,4);" style="margin-top: 4px; text-align: center; font-size: 18px; font-weight: bold; letter-spacing: 2px;">
+                
+                <button class="admin-btn" style="background: var(--success); color: white; margin-top: 6px; width:100%;" onclick="verifyStudentUtrAttempt()">
+                    VERIFY UNLOCK
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let defaultCourseLabels = { bsc: "B.Sc NURSING", pbbsc: "P.B.B.Sc NURSING", msc: "M.Sc NURSING" };
+
+    let MASTER_SEMESTERS = ["Semester 1", "Semester 2", "Semester 3", "Semester 4", "Semester 5", "Semester 6", "Semester 7"];
+    let MASTER_PBBSC = ["PBBSC 1st Year", "PBBSC 2nd Year"];
+    let MASTER_MSC = ["MSC 1st Year", "MSC 2nd Year"];
+
+    let defaultConfig = { 
+        appName: "RGUHS NURSING HUB", 
+        adminPassword: "1234",
+        adminEmail: "admin@example.com",
+        adminMobile: "9999999999",
+        helpLink: "https://t.me/your_telegram_channel",
+        upiId: "merchant@upi",
+        payAmount: "9" 
+    };
+    
+    let defaultData = {
+        'MSC 1st Year': { 
+            'Mental Health Nursing': { 
+                '2024': [
+                    { title: "M.Sc Nursing 1st Year Synopsis Guide", url: "https://example.com/msc-synopsis-guide.pdf" },
+                    { title: "Descriptive Study Designs & Blueprints", url: "https://example.com/descriptive-designs.pdf" },
+                    { title: "Mental Health Nursing Exam Paper 2024", url: "https://example.com/mhn-2024.pdf" }
+                ], 
+                '2025': [
+                    { title: "Core Research Topics & Thesis Index", url: "https://example.com/research-topics.pdf" },
+                    { title: "Mental Health Nursing Exam Paper 2025", url: "https://example.com/mhn-2025.pdf" }
+                ], 
+                '2026': [
+                    { title: "Advanced Psychiatric Nursing Worksheets", url: "https://example.com/psych-worksheets.pdf" }
+                ] 
+            }
+        },
+        'Semester 1': { 
+            'Applied Anatomy & Physiology': { 
+                '2024': [
+                    { title: "Anatomy & Physiology Paper 2024", url: "https://example.com/anatomy-2024.pdf" }
+                ]
+            }
+        }
+    };
+
+    let defaultNews = [ 
+        { text: "RGUHS M.Sc Nursing 1st Year Synopsis guidelines and descriptive study blueprints uploaded.", type: "success", date: "May 17, 2026" }
+    ];
+
+    const svgTrashIcon = `<svg class="svg-inline-icon" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>`;
+    const svgChevronRight = `<svg class="chevron-icon" viewBox="0 0 24 24"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/></svg>`;
+    const svgInfoIcon = `<svg class="svg-info-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>`;
+
+    let appConfig = JSON.parse(localStorage.getItem('nh_config')) || defaultConfig;
+    let appData = JSON.parse(localStorage.getItem('nh_data')) || defaultData;
+    let appNewsList = JSON.parse(localStorage.getItem('nh_news')) || defaultNews;
+    let courseLabels = JSON.parse(localStorage.getItem('nh_course_labels')) || defaultCourseLabels;
+    
+    let purchasedFolders = JSON.parse(localStorage.getItem('nh_purchased_folders_v2')) || [];
+    let approvedUtrList = JSON.parse(localStorage.getItem('nh_approved_utrs')) || ["5678", "1122"]; 
+    let paymentHistoryLog = JSON.parse(localStorage.getItem('nh_pay_history')) || []; 
+
+    let registeredStudents = JSON.parse(localStorage.getItem('nh_students_db')) || {};
+    let loggedInStudent = JSON.parse(localStorage.getItem('nh_active_student_session')) || null;
+
+    let sessionPendingOtpCode = null;
+    let sessionPendingStudentPayload = null;
+    let isDeletionWorkflowActive = false;
+
+    let navStack = [{view: 'home', title: ''}];
+    let isAdmin = false;
+    let taps = 0;
+    let tapTimer;
+    let pendingTargetFolder = null;
+    let systemModalActive = false;
+    let currentAdminUploadMode = 'attach';
+    let activeGlobalSearchQuery = '';
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === "PrintScreen") {
+            navigator.clipboard.writeText(""); 
+            systemModalActive = true;
+            alert("Screenshots are disabled for resource security.");
+            e.preventDefault();
+        }
+    });
+
+    document.addEventListener('click', function(event) {
+        const drawer = document.getElementById('studentProfileDrawer');
+        const trigger = document.getElementById('hamburgerMenuTrigger');
+        if (drawer && drawer.style.display === 'block') {
+            if (!drawer.contains(event.target) && !trigger.contains(event.target)) {
+                drawer.style.display = 'none';
+            }
+        }
+    });
+
+    function getAllCategoriesList() { return [...MASTER_SEMESTERS, ...MASTER_PBBSC, ...MASTER_MSC]; }
+
+    function isFolderUnlocked(folderKey) {
+        let index = purchasedFolders.findIndex(f => f.folderKey === folderKey);
+        if (index === -1) return false;
+        let purchaseData = purchasedFolders[index];
+        if (Date.now() - purchaseData.unlockTime > 30 * 24 * 60 * 60 * 1000) {
+            purchasedFolders.splice(index, 1);
+            localStorage.setItem('nh_purchased_folders_v2', JSON.stringify(purchasedFolders));
+            return false;
+        }
+        return true;
+    }
+
+    function getDaysRemaining(folderKey) {
+        let match = purchasedFolders.find(f => f.folderKey === folderKey);
+        if (!match) return 0;
+        let diff = (match.unlockTime + (30 * 24 * 60 * 60 * 1000)) - Date.now();
+        return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
+    }
+
+    function handleAdminTrigger(e) {
+        if(e) e.stopPropagation(); 
+        if (navStack[navStack.length - 1].view !== 'home') return; 
+        taps++; 
+        clearTimeout(tapTimer); 
+        tapTimer = setTimeout(() => taps = 0, 1000);
+        if (taps === 5) {
+            document.getElementById('adminGateInput').value = '';
+            toggleRecoveryPanel(false);
+            document.getElementById('adminGateModal').style.display = 'flex';
+            taps = 0;
+        }
+    }
+
+    function closeAdminGate() { document.getElementById('adminGateModal').style.display = 'none'; }
+
+    function submitAdminGatePass() {
+        let passInput = document.getElementById('adminGateInput').value.trim();
+        if (passInput === appConfig.adminPassword) { 
+            isAdmin = true; 
+            closeAdminGate();
+            document.getElementById('studentProfileDrawer').style.display = 'none';
+            push('admin', 'ADMIN PANEL', 'admin'); 
+        } else { 
+            alert("Incorrect Password!"); 
+        }
+    }
+
+    function toggleRecoveryPanel(showRecovery) {
+        document.getElementById('recoveryEmailInput').value = '';
+        document.getElementById('recoveryMobileInput').value = '';
+        if (showRecovery) {
+            document.getElementById('gateLoginPanel').style.display = 'none';
+            document.getElementById('gateRecoveryPanel').style.display = 'block';
+        } else {
+            document.getElementById('gateLoginPanel').style.display = 'block';
+            document.getElementById('gateRecoveryPanel').style.display = 'none';
+        }
+    }
+
+    function toggleStudentProfileDrawer(e) {
+        if(e) e.stopPropagation();
+        if (navStack[navStack.length - 1].view !== 'home') return;
+        const drawer = document.getElementById('studentProfileDrawer');
+        if(drawer.style.display === 'block') {
+            drawer.style.display = 'none';
+        } else {
+            renderStudentProfileDrawerContent();
+            drawer.style.display = 'block';
+        }
+    }
+
+    function openStudentRegisterModal() {
+        document.getElementById('studentProfileDrawer').style.display = 'none';
+        document.getElementById('popupLoginUserKey').value = '';
+        document.getElementById('popupLoginPass').value = '';
+        document.getElementById('popupRegName').value = '';
+        document.getElementById('popupRegContact').value = '';
+        document.getElementById('popupRegPass').value = '';
+        toggleStudentRecoveryView(false);
+        document.getElementById('studentRegisterModal').style.display = 'flex';
+    }
+
+    function closeStudentRegisterModal() { document.getElementById('studentRegisterModal').style.display = 'none'; }
+
+    function toggleStudentRecoveryView(showRecovery) {
+        document.getElementById('recoverStudentUserKey').value = '';
+        document.getElementById('recoverStudentName').value = '';
+        document.getElementById('recoverNewPass').value = '';
+        if (showRecovery) {
+            document.getElementById('studentMainFormPanel').style.display = 'none';
+            document.getElementById('studentRecoveryPanel').style.display = 'block';
+        } else {
+            document.getElementById('studentMainFormPanel').style.display = 'block';
+            document.getElementById('studentRecoveryPanel').style.display = 'none';
+        }
+    }
+
+    function renderStudentProfileDrawerContent() {
+        const drawer = document.getElementById('studentProfileDrawer');
+        if(!drawer) return;
+        
+        let html = '';
+        if(loggedInStudent) {
+            html = `
+            <div class="student-profile-badge">
+                <div style="font-weight:bold; font-size:11px; margin-bottom: 2px; color:#0d47a1;">Connected</div>
+                <div style="margin-top:4px; font-size:10px; color:#1e293b;">User: <b>${loggedInStudent.name}</b></div>
+                <div style="font-size:9px; color:#334155;">ID: <b>${loggedInStudent.studentId}</b></div>
+                <div style="display: flex; gap: 4px; margin-top: 8px;">
+                    <button class="admin-btn" style="background:#475569; color:white; padding:3px 6px; font-size:9px; margin:0; width:auto;" onclick="handleStudentLogout()">Log Out</button>
+                    <button class="admin-btn" style="background:#ef5350; color:white; padding:3px 6px; font-size:9px; margin:0; width:auto;" onclick="triggerProfileDeletionOtpFlow()">Delete</button>
+                </div>
+            </div>`;
+        } else {
+            html = `
+            <div class="student-profile-badge" style="background: #f8fafc; border-color: #cbd5e1; color: #475569; text-align: center;">
+                <div style="font-weight: bold; margin-bottom: 4px; font-size:10px;">No Account Active</div>
+                <button class="admin-btn" style="background: var(--primary); color: white; padding: 4px 8px; font-size: 10px; margin: 4px auto 0; width: auto; display: block;" onclick="openStudentRegisterModal()">Sign In</button>
+            </div>`;
+        }
+
+        html += `
+        <div class="help-center-bar-drawer" onclick="executeExternalActionLink('${appConfig.helpLink}')">
+            ${svgInfoIcon} Support Desk
+        </div>`;
+        drawer.innerHTML = html;
+    }
+
+    function triggerPopupRegistrationOtpFlow() {
+        const name = document.getElementById('popupRegName').value.trim();
+        const contactInput = document.getElementById('popupRegContact').value.trim();
+        const password = document.getElementById('popupRegPass').value.trim();
+        
+        if(!name || !contactInput || !password) {
+            return alert("Please fill in all details.");
+        }
+
+        let accounts = Object.values(registeredStudents);
+        if(accounts.some(s => s.contactId.toLowerCase() === contactInput.toLowerCase())) {
+            return alert("An account with this identifier already exists.");
+        }
+
+        isDeletionWorkflowActive = false;
+        sessionPendingOtpCode = Math.floor(1000 + Math.random() * 9000).toString();
+        sessionPendingStudentPayload = { name: name, contactId: contactInput, password: password };
+
+        document.getElementById('otpModalHeader').innerText = "[ VERIFICATION ]";
+        document.getElementById('otpModalHeader').style.color = "var(--primary)";
+        document.getElementById('otpModalTitle').innerText = "Enter OTP";
+        document.getElementById('otpHintMessage').innerText = `OTP code: ${sessionPendingOtpCode}`;
+        
+        document.getElementById('studentOtpInput').value = '';
+        document.getElementById('otpValidationModal').style.display = 'flex';
+    }
+
+    function triggerProfileDeletionOtpFlow() {
+        if (!loggedInStudent) return;
+        const confirmation = confirm(`Erase profile for "${loggedInStudent.name}"?`);
+        if (!confirmation) return;
+
+        isDeletionWorkflowActive = true;
+        sessionPendingOtpCode = Math.floor(1000 + Math.random() * 9000).toString();
+
+        document.getElementById('otpModalHeader').innerText = "[ DELETION ]";
+        document.getElementById('otpModalHeader').style.color = "var(--danger)";
+        document.getElementById('otpModalTitle').innerText = "Enter Deletion OTP";
+        document.getElementById('otpHintMessage').innerText = `Enter OTP ${sessionPendingOtpCode} to confirm deletion.`;
+        
+        document.getElementById('studentOtpInput').value = '';
+        document.getElementById('otpValidationModal').style.display = 'flex';
+    }
+
+    function submitOtpVerificationCode() {
+        const userEnteredOtp = document.getElementById('studentOtpInput').value.trim();
+        if(!userEnteredOtp) return alert("Please enter the code.");
+        
+        if(userEnteredOtp === sessionPendingOtpCode) {
+            if (isDeletionWorkflowActive) {
+                let lookupKey = loggedInStudent.contactId.toLowerCase();
+                delete registeredStudents[lookupKey];
+                localStorage.setItem('nh_students_db', JSON.stringify(registeredStudents));
+                loggedInStudent = null;
+                localStorage.removeItem('nh_active_student_session');
+                document.getElementById('otpValidationModal').style.display = 'none';
+                document.getElementById('studentProfileDrawer').style.display = 'none';
+                alert("Profile erased completely.");
+            } else {
+                const targetContactIdKey = sessionPendingStudentPayload.contactId.toLowerCase();
+                const trailingSeedDigits = targetContactIdKey.slice(-4);
+                const randomSeed = Math.floor(1000 + Math.random() * 9000);
+                const generatedId = `STU-${trailingSeedDigits}-${randomSeed}`;
+
+                registeredStudents[targetContactIdKey] = {
+                    name: sessionPendingStudentPayload.name,
+                    contactId: sessionPendingStudentPayload.contactId,
+                    password: sessionPendingStudentPayload.password,
+                    studentId: generatedId,
+                    registeredAt: new Date().toLocaleDateString()
+                };
+
+                localStorage.setItem('nh_students_db', JSON.stringify(registeredStudents));
+                loggedInStudent = registeredStudents[targetContactIdKey];
+                localStorage.setItem('nh_active_student_session', JSON.stringify(loggedInStudent));
+                document.getElementById('otpValidationModal').style.display = 'none';
+                closeStudentRegisterModal();
+                alert(`Profile Activated!\nID: ${generatedId}`);
+            }
+            sessionPendingOtpCode = null;
+            sessionPendingStudentPayload = null;
+            isDeletionWorkflowActive = false;
+            render();
+        } else {
+            alert("The OTP code is incorrect.");
+        }
+    }
+
+    function handlePopupStudentLogin() {
+        const userKey = document.getElementById('popupLoginUserKey').value.trim().toLowerCase();
+        const pass = document.getElementById('popupLoginPass').value.trim();
+        
+        if(!userKey || !pass) return alert("Please fill in both fields.");
+        let matchedStudent = registeredStudents[userKey];
+
+        if(matchedStudent) {
+            if(matchedStudent.password === pass) {
+                loggedInStudent = matchedStudent;
+                localStorage.setItem('nh_active_student_session', JSON.stringify(loggedInStudent));
+                alert(`Welcome back, ${loggedInStudent.name}!`);
+                closeStudentRegisterModal();
+                render();
+            } else { alert("Incorrect Password."); }
+        } else { alert("No matching record found."); }
+    }
+
+    function processStudentPasswordReset() {
+        const userKey = document.getElementById('recoverStudentUserKey').value.trim().toLowerCase();
+        const name = document.getElementById('recoverStudentName').value.trim();
+        const newPass = document.getElementById('recoverNewPass').value.trim();
+
+        if(!userKey || !name || !newPass) return alert("All fields are required.");
+        let matchedStudent = registeredStudents[userKey];
+
+        if(matchedStudent) {
+            if(matchedStudent.name.toLowerCase() === name.toLowerCase()) {
+                registeredStudents[userKey].password = newPass;
+                localStorage.setItem('nh_students_db', JSON.stringify(registeredStudents));
+                if(loggedInStudent && loggedInStudent.contactId.toLowerCase() === userKey) {
+                    loggedInStudent.password = newPass;
+                    localStorage.setItem('nh_active_student_session', JSON.stringify(loggedInStudent));
+                }
+                alert("Password updated.");
+                toggleStudentRecoveryView(false);
+            } else { alert("Student Name does not match."); }
+        } else { alert("Record key is not registered."); }
+    }
+
+    function handleStudentLogout() {
+        loggedInStudent = null;
+        localStorage.removeItem('nh_active_student_session');
+        alert("Logged out.");
+        document.getElementById('studentProfileDrawer').style.display = 'none';
+        render();
+    }
+
+    function executeExternalActionLink(destinationUrl) {
+        if (!destinationUrl) return;
+        let targetUrl = destinationUrl.trim();
+        try {
+            let n = document.createElement('a');
+            n.href = targetUrl; n.target = '_blank'; n.rel = 'noopener noreferrer';
+            document.body.appendChild(n); n.click(); document.body.removeChild(n);
+        } catch (err) {
+            window.location.href = targetUrl;
+        }
+    }
+
+    function triggerSecureInlineDocumentViewerSandbox(documentTitle, resourceUrl) {
+        const viewContainer = document.getElementById('pdfViewerIframeContainer');
+        const titleLabel = document.getElementById('pdfViewerDocTitle');
+        const viewSheet = document.getElementById('pdfViewerOverlaySheet');
+        
+        if(!viewContainer || !viewSheet || !titleLabel) return;
+        titleLabel.innerText = documentTitle;
+        viewSheet.style.display = "flex";
+
+        viewContainer.innerHTML = `
+            <object class="pdf-viewer-iframe-sandbox" data="${resourceUrl}" type="application/pdf">
+                <embed src="${resourceUrl}" type="application/pdf" />
+                <iframe class="pdf-viewer-iframe-sandbox" src="${resourceUrl}"></iframe>
+            </object>
+        `;
+    }
+
+    function closeSecureDocumentViewerSandbox() {
+        const viewSheet = document.getElementById('pdfViewerOverlaySheet');
+        const viewContainer = document.getElementById('pdfViewerIframeContainer');
+        if(viewSheet) viewSheet.style.display = "none";
+        if(viewContainer) viewContainer.innerHTML = "";
+    }
+
+    function handleLinkAccess(url, displayLockedState, folderSignatureKey, folderDisplayTitle, explicitDocumentTitle) {
+        if (!displayLockedState || isAdmin) { 
+            triggerSecureInlineDocumentViewerSandbox(explicitDocumentTitle || "Document Viewer", url);
+        } else { 
+            openPaywall(folderSignatureKey, folderDisplayTitle); 
+        }
+    }
+
+    function openPaywall(folderSignatureKey, folderDisplayTitle) {
+        if(!loggedInStudent) {
+            alert("Please log into a Student Profile before proceeding with payment workflows.");
+            openStudentRegisterModal();
+            return;
+        }
+
+        pendingTargetFolder = { key: folderSignatureKey, title: folderDisplayTitle };
+        const numericPrice = parseFloat(appConfig.payAmount || 9);
+        const formattedPrice = numericPrice.toFixed(2);
+
+        document.getElementById('modalFolderTitle').innerText = `Unlock ${folderDisplayTitle}`;
+        document.getElementById('modalDocPrice').innerText = "₹" + formattedPrice;
+        
+        const isFolderPurchased = isFolderUnlocked(folderSignatureKey);
+        const wrapper = document.getElementById('modalFolderStatusWrapper');
+        if (wrapper) {
+            if (isFolderPurchased) {
+                let currentDaysLeft = getDaysRemaining(folderSignatureKey);
+                wrapper.innerHTML = `<span class="modal-folder-status-pill status-pill-active">Status: Active (${currentDaysLeft} Days Left)</span>`;
+            } else {
+                wrapper.innerHTML = `<span class="modal-folder-status-pill status-pill-locked">Status: Locked / Expired</span>`;
+            }
+        }
+
+        const encodedLabel = encodeURIComponent(`Bundle Unlock ${folderDisplayTitle}`);
+        const upiDeepLink = `upi://pay?pa=${appConfig.upiId}&pn=${encodeURIComponent(appConfig.appName)}&tn=${encodedLabel}&am=${formattedPrice}&cu=INR`;
+        
+        document.getElementById('upiPayBtn').setAttribute('href', upiDeepLink);
+        document.getElementById('studentNameInput').value = `${loggedInStudent.name} (${loggedInStudent.studentId})`;
+        document.getElementById('studentUtrInput').value = '';
+        document.getElementById('paymentModal').style.display = 'flex';
+    }
+
+    function closePaywall() {
+        document.getElementById('paymentModal').style.display = 'none';
+        pendingTargetFolder = null;
+    }
+
+    function verifyStudentUtrAttempt() {
+        const inputName = document.getElementById('studentNameInput').value.trim();
+        const inputDigits = document.getElementById('studentUtrInput').value.trim();
+        
+        if (!inputName) return alert("Please enter Name.");
+        if (inputDigits.length !== 4) return alert("Enter last 4 digits of UTR.");
+
+        if (approvedUtrList.includes(inputDigits)) {
+            let existingIdx = purchasedFolders.findIndex(f => f.folderKey === pendingTargetFolder.key);
+            if (existingIdx !== -1) { purchasedFolders[existingIdx].unlockTime = Date.now(); } 
+            else { purchasedFolders.push({ folderKey: pendingTargetFolder.key, unlockTime: Date.now() }); }
+            
+            localStorage.setItem('nh_purchased_folders_v2', JSON.stringify(purchasedFolders));
+            
+            paymentHistoryLog.unshift({
+                name: inputName,
+                utr: inputDigits,
+                folder: pendingTargetFolder.title,
+                timestamp: new Date().toLocaleString()
+            });
+            localStorage.setItem('nh_pay_history', JSON.stringify(paymentHistoryLog));
+            
+            alert("Payment Verified! Unlocked for 30 days.");
+            closePaywall();
+            render();
+        } else { alert("Verification Failed! UTR has not been approved by Admin yet."); }
+    }
+
+    function registerApprovedUtr() {
+        const adminInput = document.getElementById('adminNewUtr').value.trim();
+        if (adminInput.length !== 4) return alert("Please enter exactly 4 digits.");
+        
+        if (!approvedUtrList.includes(adminInput)) {
+            approvedUtrList.push(adminInput);
+            localStorage.setItem('nh_approved_utrs', JSON.stringify(approvedUtrList));
+            document.getElementById('adminNewUtr').value = '';
+            alert(`UTR ending in *${adminInput} approved!`);
+            render();
+        } else { alert("Already whitelisted."); }
+    }
+
+    function deleteApprovedUtr(utrCode) {
+        if(confirm(`Remove UTR *${utrCode}?`)) {
+            approvedUtrList = approvedUtrList.filter(item => item !== utrCode);
+            localStorage.setItem('nh_approved_utrs', JSON.stringify(approvedUtrList));
+            render();
+        }
+    }
+
+    function publishAppNewsItem() {
+        const txt = document.getElementById('newsText').value.trim();
+        const priorityType = document.getElementById('newsType').value;
+        if(!txt) return alert("Please type message first.");
+
+        const timestampStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        appNewsList.unshift({ text: txt, type: priorityType, date: timestampStr });
+        localStorage.setItem('nh_news', JSON.stringify(appNewsList));
+        document.getElementById('newsText').value = '';
+        alert("News broadcasted!");
+        render();
+    }
+
+    function deleteNewsItem(index) {
+        if(confirm("Erase entry?")) {
+            appNewsList.splice(index, 1);
+            localStorage.setItem('nh_news', JSON.stringify(appNewsList));
+            render();
+        }
+    }
+
+    function clearAllNewsAlerts() {
+        if (appNewsList.length === 0 || (appNewsList.length === 1 && appNewsList[0].text.includes("No new updates"))) return;
+        if (confirm("Delete all news alerts?")) {
+            appNewsList = [{ text: "No new updates posted at this time.", type: "normal", date: "May 2026" }];
+            localStorage.setItem('nh_news', JSON.stringify(appNewsList));
+            render();
+        }
+    }
+
+    function removePaymentHistoryItem(index) {
+        if (confirm("Delete entry?")) {
+            paymentHistoryLog.splice(index, 1);
+            localStorage.setItem('nh_pay_history', JSON.stringify(paymentHistoryLog));
+            render();
+        }
+    }
+
+    function clearAllPaymentHistory() {
+        if (paymentHistoryLog.length === 0) return;
+        if (confirm("Delete all records permanently?")) {
+            paymentHistoryLog = [];
+            localStorage.setItem('nh_pay_history', JSON.stringify(paymentHistoryLog));
+            render();
+        }
+    }
+
+    function adminEraseStudentProfile(dbKey) {
+        if(confirm(`Erase student profile [${dbKey}]?`)) {
+            if(loggedInStudent && loggedInStudent.contactId.toLowerCase() === dbKey.toLowerCase()) {
+                loggedInStudent = null;
+                localStorage.removeItem('nh_active_student_session');
+            }
+            delete registeredStudents[dbKey];
+            localStorage.setItem('nh_students_db', JSON.stringify(registeredStudents));
+            alert("Profile dropped.");
+            render();
+        }
+    }
+
+    function clearAppStateTesting() {
+        if(confirm("Reset app configuration and lock all folders?")) {
+            localStorage.removeItem('nh_purchased_folders_v2');
+            localStorage.removeItem('nh_pay_history');
+            purchasedFolders = [];
+            paymentHistoryLog = [];
+            alert("History cleared!");
+            goBack();
+        }
+    }
+
+    function updateCourseDisplayLabel() {
+        const courseKey = document.getElementById('renameCourseSelect').value;
+        const newLabelName = document.getElementById('renameCourseInput').value.trim();
+        if(!newLabelName) return alert("Enter valid label name.");
+        if(confirm(`Rename label to "${newLabelName}"?`)) {
+            courseLabels[courseKey] = newLabelName;
+            localStorage.setItem('nh_course_labels', JSON.stringify(courseLabels));
+            document.getElementById('renameCourseInput').value = '';
+            alert("Label modified!");
+            render();
+        }
+    }
+
+    function switchAdminUploadInterfaceMode(targetMode) {
+        currentAdminUploadMode = targetMode;
+        const attachTab = document.getElementById('tabAttachBtn');
+        const linkTab = document.getElementById('tabLinkBtn');
+        const attachWrapper = document.getElementById('adminAttachFieldWrapper');
+        const linkWrapper = document.getElementById('adminLinkFieldWrapper');
+        
+        if (attachTab && linkTab && attachWrapper && linkWrapper) {
+            if(targetMode === 'attach') {
+                attachTab.classList.add('active');
+                linkTab.classList.remove('active');
+                attachWrapper.style.display = 'block';
+                linkWrapper.style.display = 'none';
+            } else {
+                attachTab.classList.remove('active');
+                linkTab.classList.add('active');
+                attachWrapper.style.display = 'none';
+                linkWrapper.style.display = 'block';
+            }
+        }
+    }
+
+    function handleAdminLocalFileAttachmentSelection(event) {
+        const selectedFileNode = event.target.files[0];
+        if (!selectedFileNode) return;
+        const titleField = document.getElementById('upTitle');
+        if (titleField && !titleField.value.trim()) {
+            titleField.value = selectedFileNode.name.split('.').slice(0, -1).join('.');
+        }
+        const fileReaderInstance = new FileReader();
+        fileReaderInstance.onload = function(e) {
+            event.target.setAttribute('data-blob-url', e.target.result);
+        };
+        fileReaderInstance.readAsDataURL(selectedFileNode);
+    }
+
+    function cancelOtpVerification() {
+        document.getElementById('otpValidationModal').style.display = 'none';
+        sessionPendingOtpCode = null;
+        sessionPendingStudentPayload = null;
+        isDeletionWorkflowActive = false;
+    }
+
+    function saveAppSettings() {
+        appConfig.appName = document.getElementById('cfgName').value.trim();
+        appConfig.adminEmail = document.getElementById('cfgEmail').value.trim();
+        appConfig.adminMobile = document.getElementById('cfgMobile').value.trim();
+        appConfig.helpLink = document.getElementById('cfgHelp').value.trim();
+        appConfig.upiId = document.getElementById('cfgUpi').value.trim();
+        appConfig.payAmount = document.getElementById('cfgAmount').value.trim();
+        appConfig.adminPassword = document.getElementById('cfgPass').value.trim();
+        saveAppState();
+        alert("Configuration updated!");
+        render();
+    }
+
+    function processCredentialVerification() {
+        const emailVal = document.getElementById('recoveryEmailInput').value.trim();
+        const mobileVal = document.getElementById('recoveryMobileInput').value.trim();
+        if (emailVal === appConfig.adminEmail || mobileVal === appConfig.adminMobile) {
+            alert(`Verified! Admin Password is: "${appConfig.adminPassword}"`);
+            toggleRecoveryPanel(false);
+            document.getElementById('adminGateInput').value = appConfig.adminPassword;
+        } else {
+            alert("Verification Mismatch.");
+        }
+    }
+
+    function handleGlobalLiveQueryFiltering() {
+        const queryInput = document.getElementById('globalAppSearchNode');
+        const clearBtn = document.getElementById('clearSearchActionNode');
+        if (!queryInput || !clearBtn) return;
+        activeGlobalSearchQuery = queryInput.value.trim().toLowerCase();
+        clearBtn.style.display = activeGlobalSearchQuery.length > 0 ? 'block' : 'none';
+        render();
+    }
+
+    function resetActiveSearchQuery() {
+        const queryInput = document.getElementById('globalAppSearchNode');
+        if (queryInput) queryInput.value = '';
+        activeGlobalSearchQuery = '';
+        const clearBtn = document.getElementById('clearSearchActionNode');
+        if (clearBtn) clearBtn.style.display = 'none';
+        render();
+    }
+
+    function highlightTextMatches(originalText, targetQuery) {
+        if (!targetQuery || !originalText) return originalText;
+        const normalizedText = originalText.toString();
+        
+        const safeQuery = targetQuery.replace(/[-[\]{}()*+?.,\\^$|#\s]/g, '\\$&');
+        const matches = [...normalizedText.matchAll(new RegExp(safeQuery, 'gi'))];
+        if (matches.length === 0) return originalText;
+        
+        let output = '';
+        let lastIdx = 0;
+        for (const match of matches) {
+            output += normalizedText.substring(lastIdx, match.index);
+            output += `<mark class="query-highlight-match">${match[0]}</mark>`;
+            lastIdx = match.index + match[0].length;
+        }
+        output += normalizedText.substring(lastIdx);
+        return output;
+    }
+
+    function render() {
+        const current = navStack[navStack.length - 1];
+        const container = document.getElementById('app-content');
+        const shell = document.getElementById('mainShell');
+        const titleEl = document.getElementById('headerTitle');
+        const hamburgerBtn = document.getElementById('hamburgerMenuTrigger');
+        const backBtn = document.getElementById('backBtn');
+        const leftSpacer = document.getElementById('leftSpacer');
+        const rightSpacer = document.getElementById('rightSpacer');
+        const drawer = document.getElementById('studentProfileDrawer');
+        const globalSearchBox = document.getElementById('globalSearchContainer');
+        
+        if (!container || !shell || !titleEl || !hamburgerBtn || !backBtn || !leftSpacer || !rightSpacer || !drawer || !globalSearchBox) return;
+
+        shell.className = (current.view === 'admin') ? 'app-shell admin-wide' : 'app-shell';
+        globalSearchBox.style.display = (current.view === 'home' || current.view === 'admin') ? 'none' : 'block';
+
+        if (current.view === 'home') {
+            titleEl.className = 'home-clickable';
+            titleEl.innerText = appConfig.appName;
+            backBtn.style.display = 'none';
+            leftSpacer.style.display = 'flex'; 
+            hamburgerBtn.style.display = 'flex';
+            rightSpacer.style.display = 'none';
+            hamburgerBtn.className = loggedInStudent ? "hamburger-menu-trigger logged-in" : "hamburger-menu-trigger";
+        } else {
+            titleEl.className = 'header-nav-title';
+            titleEl.innerText = current.title;
+            backBtn.style.display = 'flex';
+            leftSpacer.style.display = 'none'; 
+            hamburgerBtn.style.display = 'none';
+            rightSpacer.style.display = 'flex'; 
+            drawer.style.display = 'none'; 
+        }
+        
+        document.getElementById('adminBadge').style.display = isAdmin ? 'block' : 'none';
+
+        if(drawer.style.display === 'block' && current.view === 'home') {
+            renderStudentProfileDrawerContent();
+        }
+
+        let html = '';
+        let categoriesCombined = getAllCategoriesList();
+
+        if (current.view === 'home') {
+            let newsRowsHtml = '';
+            if (appNewsList.length === 0 || appNewsList[0].text.includes("No new updates")) {
+                newsRowsHtml = `<p style="font-size:12px; color:#64748b; font-style:italic; margin:4px 0;">No updates posted.</p>`;
+            } else {
+                appNewsList.forEach(n => {
+                    let styleClass = n.type === 'danger' ? 'color-danger' : (n.type === 'success' ? 'color-success' : '');
+                    newsRowsHtml += `
+                    <div class="news-item-row ${styleClass}">
+                        <div>${n.text}</div>
+                        <span class="news-timestamp">${n.date}</span>
+                    </div>`;
+                });
+            }
+
+            html = `<div class="main-content">
+                <div class="section-title">COURSES</div>
+                <div class="course-card bsc-logo" onclick="push('list', courseLabels.bsc.replace(/'/g, '\\\''), 'bsc')">
+                    <div class="card-logo-badge">BSC</div><span>${courseLabels.bsc}</span>
+                </div>
+                <div class="course-card pbbsc-logo" onclick="push('list', courseLabels.pbbsc.replace(/'/g, '\\\''), 'pbbsc')">
+                    <div class="card-logo-badge">PB</div><span>${courseLabels.pbbsc}</span>
+                </div>
+                <div class="course-card msc-logo" onclick="push('list', courseLabels.msc.replace(/'/g, '\\\''), 'msc')">
+                    <div class="card-logo-badge">MSC</div><span>${courseLabels.msc}</span>
+                </div>
+                <div class="section-title" style="margin-top: 16px;">LATEST ANNOUNCEMENTS</div>
+                <div class="news-section-box">${newsRowsHtml}</div>
+            </div>`;
+        } 
+        else if (current.view === 'list') {
+            html = `<div class="main-content">`;
+            let activeList = (current.key === 'bsc') ? MASTER_SEMESTERS : (current.key === 'pbbsc' ? MASTER_PBBSC : MASTER_MSC);
+            let structuralMatchesFound = false;
+            activeList.forEach(k => { 
+                if (activeGlobalSearchQuery && !k.toLowerCase().includes(activeGlobalSearchQuery)) return;
+                structuralMatchesFound = true;
+                const evaluatedDisplayLabel = highlightTextMatches(k, activeGlobalSearchQuery);
+                html += `<div class="list-item" onclick="push('subjects', '${k.replace(/'/g, "\\'")}', '${k.replace(/'/g, "\\'")}')"><span class="color-pop-text">${evaluatedDisplayLabel}</span> ${svgChevronRight}</div>`; 
+            });
+            if (!structuralMatchesFound) {
+                html += `<p style="text-align:center; color:#64748b; margin-top:30px; font-weight:600; font-size:13px;">No structural segments match your search criteria.</p>`;
+            }
+            html += `</div>`;
+        }
+        else if (current.view === 'subjects') {
+            html = `<div class="main-content">`;
+            const subs = (appData[current.key]) ? Object.keys(appData[current.key]) : [];
+            if (subs.length === 0) {
+                html += `<p style="text-align:center; color:#64748b; margin-top:30px; font-weight:600; font-size:14px;">No subjects added.</p>`;
+            } else {
+                let structuralMatchesFound = false;
+                subs.sort().forEach(s => { 
+                    if (activeGlobalSearchQuery && !s.toLowerCase().includes(activeGlobalSearchQuery)) return;
+                    structuralMatchesFound = true;
+                    const evaluatedDisplayLabel = highlightTextMatches(s, activeGlobalSearchQuery);
+                    const combinedKey = `${current.key}|${s}`;
+                    html += `<div class="list-item" onclick="push('years', '${s.replace(/'/g, "\\'")}', '${combinedKey.replace(/'/g, "\\'")}')"><span class="color-pop-text" style="max-width: 85%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${evaluatedDisplayLabel}</span> ${svgChevronRight}</div>`; 
+                });
+                if (!structuralMatchesFound) {
+                    html += `<p style="text-align:center; color:#64748b; margin-top:30px; font-weight:600; font-size:13px;">No subjects match your search criteria.</p>`;
+                }
+            }
+            html += `</div>`;
+        }
+        else if (current.view === 'years') {
+            html = `<div class="main-content">`;
+            const parts = current.key.split('|');
+            const c = parts[0];
+            const s = parts[1];
+            let yearFoldersAvailable = (appData[c] && appData[c][s]) ? Object.keys(appData[c][s]) : [];
+            if (yearFoldersAvailable.length === 0) {
+                html += `<p style="text-align:center; color:#64748b; margin-top:30px; font-weight:600; font-size:14px;">No folders created.</p>`;
+            } else {
+                let structuralMatchesFound = false;
+                yearFoldersAvailable.sort().forEach(year => {
+                    if (activeGlobalSearchQuery && !year.toLowerCase().includes(activeGlobalSearchQuery)) return;
+                    structuralMatchesFound = true;
+                    let folder = appData[c][s][year] || [];
+                    let linkCount = Array.isArray(folder) ? folder.length : 0;
+                    const yearFolderKey = `${c}_${s}_${year}`;
+                    const isEntireFolderUnlocked = isFolderUnlocked(yearFolderKey);
+                    let statusLabel = '';
+                    if (isEntireFolderUnlocked) {
+                        let dynamicDaysLeft = getDaysRemaining(yearFolderKey);
+                        statusLabel = ` <span style="color:var(--success); font-size:11px;">(${dynamicDaysLeft}d)</span>`;
+                    }
+                    const evaluatedDisplayLabel = highlightTextMatches(year, activeGlobalSearchQuery);
+                    const pushKey = `${current.key}|${year}`;
+                    html += `<div class="list-item" onclick="push('files', '${year} Papers', '${pushKey.replace(/'/g, "\\'")}')">
+                        <span class="color-pop-text">${evaluatedDisplayLabel}${statusLabel}</span>
+                        <span style="font-size:12px; background:#e2e8f0; padding:2px 8px; border-radius:10px; color:#475569">${linkCount}L</span>
+                    </div>`;
+                });
+                if (!structuralMatchesFound) {
+                    html += `<p style="text-align:center; color:#64748b; margin-top:30px; font-weight:600; font-size:13px;">No directory paths match your search criteria.</p>`;
+                }
+            }
+            html += `</div>`;
+        }
+        else if (current.view === 'files') {
+            html = `<div class="main-content">`;
+            const parts = current.key.split('|');
+            const c = parts[0];
+            const s = parts[1];
+            const year = parts[2];
+            let fileList = (appData[c] && appData[c][s] && appData[c][s][year]) ? appData[c][s][year] : [];
+            const folderSignatureKey = `${c}_${s}_${year}`;
+            const folderDisplayTitle = `${s} (${year})`;
+            const isFolderPurchased = isFolderUnlocked(folderSignatureKey);
+
+            if (isFolderPurchased && !isAdmin) {
+                let currentDaysRemaining = getDaysRemaining(folderSignatureKey);
+                html += `
+                <div class="days-counter-indicator">
+                    <svg style="width:14px; height:14px; fill:currentColor;" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <span>Access Active: <b>${currentDaysRemaining} Days Remaining</b></span>
+                </div>`;
+            }
+
+            if (fileList.length === 0) {
+                html += `<p style="text-align:center; color:#64748b; margin-top:30px; font-weight:600; font-size:14px;">No links saved.</p>`;
+            } else {
+                let structuralMatchesFound = false;
+                fileList.forEach((fileItem, index) => {
+                    if (fileItem && fileItem.title) {
+                        if (activeGlobalSearchQuery && !fileItem.title.toLowerCase().includes(activeGlobalSearchQuery)) return;
+                        structuralMatchesFound = true;
+                        const isLinkMechanicallyLocked = index > 0;
+                        const displayLockedState = isLinkMechanicallyLocked && !isFolderPurchased;
+                        const evaluatedDisplayLabel = highlightTextMatches(fileItem.title, activeGlobalSearchQuery);
+                        
+                        const escapeUrl = fileItem.url ? fileItem.url.replace(/'/g, "\\'") : '';
+                        const escapeSig = folderSignatureKey.replace(/'/g, "\\'");
+                        const escapeDisp = folderDisplayTitle.replace(/'/g, "\\'");
+                        const escapeTitle = fileItem.title.replace(/'/g, "\\'");
+                        const escapeC = c.replace(/'/g, "\\'");
+                        const escapeS = s.replace(/'/g, "\\'");
+                        const escapeYear = year.replace(/'/g, "\\'");
+
+                        html += `<div class="file-row ${displayLockedState ? 'locked-style' : ''}">
+                            <div class="file-row-top">
+                                <span style="max-width:65%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${evaluatedDisplayLabel}</span>
+                                <div style="display:flex; gap:6px; align-items:center;">
+                                    <button class="btn-view ${displayLockedState ? 'locked-btn' : ''}" onclick="handleLinkAccess('${escapeUrl}', ${displayLockedState}, '${escapeSig}', '${escapeDisp}', '${escapeTitle}')">
+                                        ${displayLockedState ? 'UNLOCK' : 'VIEW'}
+                                    </button>
+                                    ${isAdmin ? `<button class="trash-btn" style="padding:4px;" onclick="removeLink('${escapeC}','${escapeS}','${escapeYear}',${index})">X</button>` : ''}
+                                </div>
+                            </div>
+                            ${isAdmin ? `<div class="admin-link-display">URL: ${fileItem.url ? fileItem.url.substring(0, 45) : ''}...</div>` : ''}
+                        </div>`;
+                    }
+                });
+                if (!structuralMatchesFound) {
+                    html += `<p style="text-align:center; color:#64748b; margin-top:30px; font-weight:600; font-size:13px;">No titles match search criteria.</p>`;
+                }
+            }
+            html += `</div>`;
+        }
+        else if (current.view === 'admin') {
+            let databaseDump = '';
+            databaseDump += `
+            <div class="section-header-row" style="margin: 0 0 10px 0; border-bottom:2px solid #cbd5e1; padding-bottom:4px;">
+                <div style="font-weight:bold; color:var(--primary); font-size:14px;">Live News Alert Ledger Feed</div>
+                <button class="header-trash-btn" title="Clear All News Alerts" onclick="clearAllNewsAlerts()">${svgTrashIcon}</button>
+            </div>`;
+            if(appNewsList.length === 0 || appNewsList[0].text.includes("No new updates")){
+                databaseDump += `<div style="font-size:12px; color:#94a3b8; font-style:italic; padding-left:5px; margin-bottom:20px;">No active alerts running.</div>`;
+            } else {
+                appNewsList.forEach((nItem, nIdx) => {
+                    databaseDump += `
+                    <div class="db-inline-row" style="background:#f8fafc; border-left:4px solid ${nItem.type=='danger'?'var(--danger)':(nItem.type=='success'?'var(--success)':'var(--primary)')}">
+                        <div style="font-size:12px; font-weight:600; color:#1e293b; word-break:break-word;">
+                            <b>[${nItem.type.toUpperCase()}]</b> ${nItem.text} <span style="font-size:10px; color:#94a3b8;">(${nItem.date})</span>
+                        </div>
+                        <button class="db-trash-mini" style="padding:4px 8px; font-size:10px;" onclick="deleteNewsItem(${nIdx})">Delete</button>
+                    </div>`;
+                });
+            }
+
+            databaseDump += `
+            <div class="section-header-row" style="margin: 20px 0 10px 0; border-bottom:2px solid #cbd5e1; padding-bottom:4px;">
+                <div style="font-weight:bold; color:var(--primary); font-size:14px;">Live Structured Document Directories</div>
+            </div>`;
+            
+            let totalActiveDirectoriesCount = Object.keys(appData).length;
+            if (totalActiveDirectoriesCount === 0) {
+                databaseDump += `<div style="font-size:12px; color:#94a3b8; font-style:italic; padding:20px 5px; text-align:center;">Database completely empty.</div>`;
+            } else {
+                Object.keys(appData).forEach(className => {
+                    let classHasLinks = false;
+                    let classBlock = `<div style="font-weight:bold; color:#1e293b; margin-top:15px; font-size:14px; padding-left:5px; border-left:3px solid #64748b;">${className}</div>`;
+                    Object.keys(appData[className] || {}).forEach(subjectName => {
+                        let subjectHasLinks = false;
+                        let subjectBlock = `<div style="padding-left:12px; font-weight:700; font-size:13px; color:#334155; margin-top:8px;">* ${subjectName}</div>`;
+                        let yearsConfigured = Object.keys(appData[className][subjectName] || {});
+                        yearsConfigured.sort().forEach(year => {
+                            let files = appData[className][subjectName][year] || [];
+                            classHasLinks = true;
+                            subjectHasLinks = true;
+                            subjectBlock += `<div style="padding-left:20px; font-size:11px; color:#64748b; font-weight:bold; margin-top:4px; display:flex; justify-content:space-between; align-items:center;">
+                                <span>--- ${year} Papers ---</span>
+                            </div>`;
+                            if (Array.isArray(files) && files.length > 0) {
+                                files.forEach((fileItem, idx) => {
+                                    const escC = className.replace(/'/g, "\\'");
+                                    const escS = subjectName.replace(/'/g, "\\'");
+                                    const escY = year.replace(/'/g, "\\'");
+                                    subjectBlock += `
+                                    <div style="padding-left:28px; font-size:12px; color:#0d47a1; font-weight:600; margin-top:4px;"> ${idx === 0 ? '[FREE] ' : '[LOCKED] '}${fileItem.title}</div>
+                                    <div class="db-inline-row" style="margin-left:28px;">
+                                        <span class="db-link-text">${fileItem.url ? fileItem.url.substring(0,30) : ''}...</span>
+                                        <button class="db-trash-mini" onclick="removeLinkFromDashboard('${escC}','${escS}','${escY}',${idx})">Remove</button>
+                                    </div>`;
+                                });
+                            } else {
+                                subjectBlock += `<div style="padding-left:28px; font-size:11px; color:#94a3b8; font-style:italic;">(No link attachments)</div>`;
+                            }
+                        });
+                        if(subjectHasLinks) classBlock += subjectBlock;
+                    });
+                    if(classHasLinks) databaseDump += classBlock;
+                });
+            }
+
+            let approvedRowsHtml = '';
+            if (approvedUtrList.length === 0) {
+                approvedRowsHtml = `<div style="font-size:12px; color:#64748b; font-style:italic; padding:5px;">No tokens configured.</div>`;
+            } else {
+                approvedUtrList.forEach(u => {
+                    approvedRowsHtml += `
+                    <div style="display:inline-flex; align-items:center; background:#f1f5f9; border:1px solid #cbd5e1; padding:4px 10px; border-radius:8px; margin:4px; font-size:13px; font-weight:bold; color:#0f172a; gap: 8px;">
+                        <span>*${u}</span>
+                        <span style="color:var(--danger); cursor:pointer; font-weight:900;" onclick="deleteApprovedUtr('${u}')">×</span>
+                    </div>`;
+                });
+            }
+
+            let historyRowsHtml = '';
+            if(paymentHistoryLog.length === 0) {
+                historyRowsHtml = `<p style="font-size:12px; color:#64748b; font-style:italic; text-align:center; padding:20px 0; margin:0;">No logs recorded.</p>`;
+            } else {
+                paymentHistoryLog.forEach((h, idx) => {
+                    historyRowsHtml += `
+                    <div class="history-card">
+                        <div class="history-left">
+                            <div style="font-size:13px; font-weight:bold; color:#2e7d32;">Paid By: ${h.name}</div>
+                            <div style="font-size:12px; color:#1e293b; margin-top:2px;">UTR Verified: <b>*${h.utr}</b></div>
+                            <div style="font-size:11px; color:#475569;">Unlocked: ${h.folder}</div>
+                        </div>
+                        <div class="history-right">
+                            <div style="font-size:10px; color:#94a3b8; text-align:right; white-space:nowrap;">${h.timestamp}</div>
+                            <button class="db-trash-mini" style="padding:4px 8px; font-size:10px;" onclick="removePaymentHistoryItem(${idx})">Clear</button>
+                        </div>
+                    </div>`;
+                });
+            }
+
+            let studentsKeysArray = Object.keys(registeredStudents);
+            let totalStudentsCount = studentsKeysArray.length;
+            let studentsListRowsHtml = '';
+            
+            if(totalStudentsCount === 0) {
+                studentsListRowsHtml = `<p style="font-size:12px; color:#64748b; font-style:italic; text-align:center; padding:15px 0; margin:0;">No student accounts.</p>`;
+            } else {
+                studentsKeysArray.forEach((dbIndexKey) => {
+                    let sObj = registeredStudents[dbIndexKey];
+                    const escKey = dbIndexKey.replace(/'/g, "\\'");
+                    studentsListRowsHtml += `
+                    <div class="history-card" style="border-color: #bae6fd; background: #f0f9ff;">
+                        <div class="history-left">
+                            <div style="font-size:13px; font-weight:bold; color:#0369a1;">${sObj.name}</div>
+                            <div style="font-size:11px; color:#334155; margin-top:2px;">ID: <b>${sObj.studentId}</b></div>
+                            <div style="font-size:11px; color:#475569;">Contact ID: <b>${sObj.contactId}</b></div>
+                            <div style="font-size:11px; color:#475569; font-family: monospace;">Pass: ${sObj.password || 'N/A'}</div>
+                        </div>
+                        <div class="history-right" style="display:flex; flex-direction:column; align-items:flex-end; gap:4px;">
+                            <span style="font-size:9px; color:#64748b; font-weight:600;">Reg: ${sObj.registeredAt || 'N/A'}</span>
+                            <button class="db-trash-mini" style="padding:2px 6px; font-size:10px; background:#fee2e2; border-color:#fca5a5;" onclick="adminEraseStudentProfile('${escKey}')">Drop</button>
+                        </div>
+                    </div>`;
+                });
+            }
+
+            html = `
+            <div class="admin-grid-layout">
+                <div class="admin-left-pane">
+                    <div class="section-title">Mobile Testing Controls</div>
+                    <div class="admin-box" style="border: 2px dashed #ef5350;">
+                        <button class="admin-btn" style="background-color:#ef5350;color:white;" onclick="clearAppStateTesting()">WIPE HISTORY & RE-LOCK APP</button>
+                    </div>
+
+                    <div class="section-title">1. Add Paid UTR (Last 4 Digits)</div>
+                    <div class="admin-box" style="border: 2px solid var(--success);">
+                        <div style="display:flex; gap:8px;">
+                            <input type="number" id="adminNewUtr" class="admin-input" placeholder="e.g. 5678" oninput="if(this.value.length > 4) this.value = this.value.slice(0,4);" style="margin-bottom:0; font-size:16px; font-weight:bold; text-align:center;">
+                            <button class="admin-btn" style="background-color:var(--success);color:white; margin-bottom:0; width:auto; white-space:nowrap;" onclick="registerApprovedUtr()">+ APPROVE UTR</button>
+                        </div>
+                        <div style="margin-top:12px; border-top:1px dashed #cbd5e1; padding-top:8px;">
+                            <label class="admin-label">Currently Whitelisted UTRs:</label>
+                            <div style="margin-top:5px;">${approvedRowsHtml}</div>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Configuration & Paywall</div>
+                    <div class="admin-box">
+                        <label class="admin-label">App Display Name</label>
+                        <input type="text" id="cfgName" class="admin-input" value="${appConfig.appName}">
+                        <label class="admin-label">Admin Recovery Email ID</label>
+                        <input type="email" id="cfgEmail" class="admin-input" value="${appConfig.adminEmail || ''}">
+                        <label class="admin-label">Admin Recovery Mobile No.</label>
+                        <input type="number" id="cfgMobile" class="admin-input" value="${appConfig.adminMobile || ''}">
+                        <label class="admin-label">Support Link</label>
+                        <input type="text" id="cfgHelp" class="admin-input" value="${appConfig.helpLink}">
+                        <label class="admin-label">Merchant UPI ID</label>
+                        <input type="text" id="cfgUpi" class="admin-input" value="${appConfig.upiId}">
+                        <label class="admin-label">Bundle Price (INR)</label>
+                        <input type="number" id="cfgAmount" class="admin-input" value="${appConfig.payAmount}">
+                        <label class="admin-label">Admin Password</label>
+                        <input type="text" id="cfgPass" class="admin-input" value="${appConfig.adminPassword}">
+                        <button class="admin-btn" style="background-color:var(--primary);color:white;" onclick="saveAppSettings()">SAVE CONFIGURATION</button>
+                    </div>
+
+                    <div class="section-title" style="color: #1565c0;">Modify Course Category Name</div>
+                    <div class="admin-box" style="border: 2px solid #1e88e5;">
+                        <select id="renameCourseSelect" class="admin-input">
+                            <option value="bsc">Course Slot 1 (${courseLabels.bsc})</option>
+                            <option value="pbbsc">Course Slot 2 (${courseLabels.pbbsc})</option>
+                            <option value="msc">Course Slot 3 (${courseLabels.msc})</option>
+                        </select>
+                        <input type="text" id="renameCourseInput" class="admin-input" placeholder="e.g., B.Sc Post-Basic">
+                        <button class="admin-btn" style="background:#1e88e5; color:white;" onclick="updateCourseDisplayLabel()">UPDATE COURSE NAME</button>
+                    </div>
+
+                    <div class="section-title">Publish App News Alerts</div>
+                    <div class="admin-box" style="border: 2px solid #0d47a1;">
+                        <textarea id="newsText" class="admin-input" rows="2" placeholder="e.g. Updates..." style="font-family:inherit; resize:none; padding:8px;"></textarea>
+                        <select id="newsType" class="admin-input">
+                            <option value="normal">Info Highlight</option>
+                            <option value="success">Success Notification</option>
+                            <option value="danger">Urgent Alert Header</option>
+                        </select>
+                        <button class="admin-btn" style="background-color:#0d47a1;color:white;" onclick="publishAppNewsItem()">BROADCAST LIVE ALERT</button>
+                    </div>
+
+                    <div class="section-title">2. Add Subject</div>
+                    <div class="admin-box">
+                        <select id="newSubClass" class="admin-input">${categoriesCombined.map(c => `<option value="${c}">${c}</option>`).join('')}</select>
+                        <input type="text" id="newSubName" class="admin-input" placeholder="Subject Name">
+                        <button class="admin-btn" style="background-color:var(--primary);color:white;" onclick="addNewSubject()">+ ADD SUBJECT</button>
+                    </div>
+
+                    <div class="section-title">2.5. Create / Add Year Folder</div>
+                    <div class="admin-box" style="border: 1px solid var(--primary);">
+                        <select id="yrClass" class="admin-input" onchange="loadYearSubsDropdown()">${categoriesCombined.map(c => `<option value="${c}">${c}</option>`).join('')}</select>
+                        <select id="yrSub" class="admin-input"></select>
+                        <input type="number" id="yrValue" class="admin-input" placeholder="e.g. 2027">
+                        <button class="admin-btn" style="background:#0284c7;color:white;" onclick="addNewYearFolder()">+ CREATE YEAR FOLDER</button>
+                    </div>
+                    
+                    <div class="section-title">3. Add Resources (File Attach / Paste Link)</div>
+                    <div class="admin-box" style="border: 2px solid var(--success); background: #fdfdfd;">
+                        <label class="admin-label">Select Destination Target</label>
+                        <select id="upClass" class="admin-input" onchange="loadAdminSubs();">${categoriesCombined.map(k => `<option value="${k}">${k}</option>`).join('')}</select>
+                        <select id="upSub" class="admin-input" onchange="loadAdminYearsDropdown();"></select>
+                        <select id="upYear" class="admin-input"></select>
+                        
+                        <label class="admin-label">File / Document Label</label>
+                        <input type="text" id="upTitle" class="admin-input" placeholder="File Label (e.g., Mental Health Question Paper)">
+                        
+                        <div class="admin-tab-row">
+                            <button type="button" id="tabAttachBtn" class="admin-tab-btn active" onclick="switchAdminUploadInterfaceMode('attach')">ATTACH FILE (&lt;2MB)</button>
+                            <button type="button" id="tabLinkBtn" class="admin-tab-btn" onclick="switchAdminUploadInterfaceMode('link')">PASTE EXTERNAL LINK</button>
+                        </div>
+
+                        <div id="adminAttachFieldWrapper" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px; display: block;">
+                            <label class="admin-label" style="color: var(--primary);">Document Resource File Source</label>
+                            <input type="file" id="adminLocalFileAttachmentInput" class="admin-input" style="padding: 6px; background: white; margin-bottom: 0;" onchange="handleAdminLocalFileAttachmentSelection(event)">
+                        </div>
+
+                        <div id="adminLinkFieldWrapper" style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px; display: none;">
+                            <label class="admin-label" style="color: #0284c7;">Pasted URL / Web Endpoint Endpoint</label>
+                            <input type="url" id="adminDirectUrlInput" class="admin-input" placeholder="https://example-drive.com/file.pdf" style="margin-bottom: 0;">
+                        </div>
+                        
+                        <button class="admin-btn" style="background-color:var(--success);color:white; margin-bottom:0;" onclick="saveLink()">SAVE TO FOLDER</button>
+                    </div>
+
+                    <div class="section-title">4. Remove Subjects</div>
+                    <div class="admin-box" style="border-color:var(--danger)">
+                        <select id="delClass" class="admin-input" onchange="loadDeleteSubs()">${categoriesCombined.map(k => `<option value="${k}">${k}</option>`).join('')}</select>
+                        <select id="delSub" class="admin-input"></select>
+                        <button class="admin-btn" style="background-color:var(--danger);color:white;" onclick="deleteSubject()">DELETE SUBJECT</button>
+                    </div>
+                </div>
+                
+                <div class="admin-right-pane">
+                    <div style="display:flex; flex-direction:column; height:30%; min-height:160px;">
+                        <div class="header-main-row">
+                            <div class="section-title">Registered Student Members Database <span class="member-counter-badge" id="adminStudentCountBadge">${totalStudentsCount} Accounts</span></div>
+                        </div>
+                        <div class="db-explorer-box" style="border-color: #0369a1;">${studentsListRowsHtml}</div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; height:30%; min-height:160px;">
+                        <div class="header-main-row">
+                            <div class="section-title">Student Payment History Ledger</div>
+                            <button class="btn-clear-all" onclick="clearAllPaymentHistory()">Clear Logs</button>
+                        </div>
+                        <div class="db-explorer-box" style="border-color: var(--success);">${historyRowsHtml}</div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; height:40%;">
+                        <div class="db-explorer-box" style="border-color: #475569; height: 100%;">${databaseDump}</div>
+                    </div>
+                </div>
+            </div>`;
+            
+            setTimeout(() => { 
+                loadYearSubsDropdown(); 
+                loadAdminSubs(); 
+                loadDeleteSubs();
+                switchAdminUploadInterfaceMode(currentAdminUploadMode);
+            }, 50);
+        }
+        container.innerHTML = html;
+    }
+
+    function saveAppState() { localStorage.setItem('nh_config', JSON.stringify(appConfig)); }
+
+    function addNewSubject() {
+        const c = document.getElementById('newSubClass').value;
+        const n = document.getElementById('newSubName').value.trim();
+        if(!n) return alert("Type a subject name");
+        if(!appData[c]) appData[c] = {};
+        appData[c][n] = { '2024': [], '2025': [], '2026': [] };
+        saveDataToStorage();
+        document.getElementById('newSubName').value = '';
+        render();
+    }
+
+    function saveDataToStorage() {
+        localStorage.setItem('nh_data', JSON.stringify(appData));
+    }
+
+    function removeLinkFromDashboard(c, s, year, idx) {
+        if(confirm("Erase resource item from system directories?")) {
+            if(appData[c] && appData[c][s] && appData[c][s][year]) {
+                appData[c][s][year].splice(idx, 1);
+                saveDataToStorage();
+                render();
+            }
+        }
+    }
+
+    function deleteSubject() {
+        const c = document.getElementById('delClass').value;
+        const s = document.getElementById('delSub').value;
+        if(!s) return alert("Select target subject.");
+        if(confirm(`Erase subject "${s}" along with all internal link datasets?`)) {
+            if(appData[c] && appData[c][s]) {
+                delete appData[c][s];
+                saveDataToStorage();
+                render();
+                alert("Subject deleted.");
+            }
+        }
+    }
+
+    function loadYearSubsDropdown() {
+        const sel = document.getElementById('yrClass').value;
+        const subSel = document.getElementById('yrSub');
+        if(!subSel) return;
+        if(!appData[sel] || Object.keys(appData[sel]).length === 0) { subSel.innerHTML = "<option value=''>No Subjects</option>"; return; }
+        subSel.innerHTML = Object.keys(appData[sel]).map(s => `<option value="${s}">${s}</option>`).join('');
+    }
+
+    function addNewYearFolder() {
+        const c = document.getElementById('yrClass').value;
+        const s = document.getElementById('yrSub').value;
+        const yearValue = document.getElementById('yrValue').value.trim();
+        if(!s || !yearValue) return alert("Parameters missing.");
+        if(!appData[c]) appData[c] = {};
+        if(!appData[c][s]) appData[c][s] = {};
+        if(!appData[c][s][yearValue]) {
+            appData[c][s][yearValue] = [];
+            saveDataToStorage();
+            document.getElementById('yrValue').value = '';
+            alert(`Folder ${yearValue} created!`);
+            render();
+        } else { alert("Folder structure already exists."); }
+    }
+
+    function loadAdminSubs() {
+        const sel = document.getElementById('upClass').value;
+        const subSel = document.getElementById('upSub');
+        if(!subSel) return;
+        if(!appData[sel] || Object.keys(appData[sel]).length === 0) { 
+            subSel.innerHTML = "<option value=''>No Subjects</option>"; 
+            const yearSel = document.getElementById('upYear');
+            if (yearSel) yearSel.innerHTML = "";
+            return; 
+        }
+        subSel.innerHTML = Object.keys(appData[sel]).map(s => `<option value="${s}">${s}</option>`).join('');
+        loadAdminYearsDropdown();
+    }
+
+    function loadAdminYearsDropdown() {
+        const c = document.getElementById('upClass').value;
+        const s = document.getElementById('upSub').value;
+        const yearSel = document.getElementById('upYear');
+        if(!yearSel) return;
+        let customYears = [];
+        if (s && appData[c] && appData[c][s]) customYears = Object.keys(appData[c][s]);
+        if (customYears.length === 0) customYears = ["2024", "2025", "2026"];
+        yearSel.innerHTML = customYears.sort().map(yr => `<option value="${yr}">${yr}</option>`).join('');
+    }
+
+    function loadDeleteSubs() {
+        const sel = document.getElementById('delClass').value;
+        const subSel = document.getElementById('delSub');
+        if(!subSel) return;
+        if(!appData[sel] || Object.keys(appData[sel]).length === 0) { subSel.innerHTML = "<option value=''>No Subjects</option>"; return; }
+        subSel.innerHTML = Object.keys(appData[sel]).map(s => `<option value="${s}">${s}</option>`).join('');
+    }
+
+    function saveLink() {
+        const c = document.getElementById('upClass').value;
+        const s = document.getElementById('upSub').value;
+        const year = document.getElementById('upYear').value;
+        const titleInput = document.getElementById('upTitle').value.trim();
+        let finalResourceUrl = null;
+
+        if (currentAdminUploadMode === 'attach') {
+            const fileInputElement = document.getElementById('adminLocalFileAttachmentInput');
+            finalResourceUrl = fileInputElement ? fileInputElement.getAttribute('data-blob-url') : null;
+            if(!finalResourceUrl) return alert("Please select a file to save.");
+        } else {
+            const linkInputElement = document.getElementById('adminDirectUrlInput');
+            finalResourceUrl = linkInputElement ? linkInputElement.value.trim() : null;
+            if(!finalResourceUrl) return alert("Please type or paste a valid external URL.");
+        }
+
+        if(!s || !year || !titleInput) return alert("Required parameters missing.");
+        if (!appData[c]) appData[c] = {};
+        if (!appData[c][s]) appData[c][s] = {};
+        if (!appData[c][s][year]) appData[c][s][year] = [];
+
+        appData[c][s][year].unshift({ title: titleInput, url: finalResourceUrl });
+        saveDataToStorage();
+        
+        document.getElementById('upTitle').value = '';
+        const fileInput = document.getElementById('adminLocalFileAttachmentInput');
+        if (fileInput) { fileInput.value = ""; fileInput.removeAttribute('data-blob-url'); }
+        const linkInput = document.getElementById('adminDirectUrlInput');
+        if (linkInput) { linkInput.value = ""; }
+        
+        render();
+        alert("Resource Saved Successfully!");
+    }
+
+    function removeLink(c, s, year, index) { 
+        if(confirm("Delete link?")) { 
+            if(appData[c] && appData[c][s] && appData[c][s][year]) {
+                appData[c][s][year].splice(index, 1); 
+                saveDataToStorage(); 
+                render();
+            }
+        }
+    }
+
+    function push(view, title, key) {
+        navStack.push({ view: view, title: title, key: key });
+        render();
+    }
+
+    function goBack(e) {
+        if(e) e.stopPropagation();
+        if (navStack.length > 1) {
+            navStack.pop();
+            if(navStack[navStack.length - 1].view !== 'admin') isAdmin = false;
+            render();
+        }
+    }
+
+    window.onload = function() { render(); };
+</script>
+</body>
+</html>
+</pre>
+        </body>
+    </html>
